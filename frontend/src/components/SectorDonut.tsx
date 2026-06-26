@@ -14,6 +14,7 @@ interface SectorDonutProps {
   totalTickers: number;
   hovered: string | null;
   onHover: (sector: string | null) => void;
+  onSelect?: (sector: string) => void;
 }
 
 const SIZE = 210;
@@ -67,7 +68,7 @@ function allocateBars(slices: SectorSlice[], totalWeight: number): number[] {
   return floors;
 }
 
-const SectorDonut = ({ slices, totalTickers, hovered, onHover }: SectorDonutProps) => {
+const SectorDonut = ({ slices, totalTickers, hovered, onHover, onSelect }: SectorDonutProps) => {
   const { t } = useTranslation();
 
   const totalWeight = slices.reduce((sum, s) => sum + s.weight, 0);
@@ -203,6 +204,7 @@ const SectorDonut = ({ slices, totalTickers, hovered, onHover }: SectorDonutProp
             style={{ cursor: "pointer" }}
             onMouseEnter={() => onHover(hit.sector)}
             onMouseLeave={() => onHover(null)}
+            onClick={() => onSelect?.(hit.sector)}
           />
         ))}
       </svg>

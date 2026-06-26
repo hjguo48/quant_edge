@@ -332,6 +332,17 @@
       "leadsAt": "{{sector}} 领先, 占比 {{pct}}%",
       "showing": "当前持仓板块权重 · {{sectors}} 个板块 · {{tickers}} 只股票"
     },
+    "sectorHoldings": {
+      "holdings": "{{count}} 只持仓",
+      "colTicker": "代码",
+      "colCompany": "公司",
+      "colWeight": "权重",
+      "colScore": "Alpha 分",
+      "ofPortfolio": "占组合 {{pct}}%",
+      "avgScore": "均分 {{score}}",
+      "acrossSectors": "{{count}} 个板块",
+      "noCompany": "—"
+    },
     "stats": {
       "holdings": "持仓数",
       "estTurnover": "预估换手",

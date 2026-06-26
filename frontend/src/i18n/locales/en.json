@@ -332,6 +332,17 @@
       "leadsAt": "{{sector}} leads at {{pct}}%",
       "showing": "Showing sector weights for current holdings · {{sectors}} sectors · {{tickers}} tickers"
     },
+    "sectorHoldings": {
+      "holdings": "{{count}} holdings",
+      "colTicker": "Ticker",
+      "colCompany": "Company",
+      "colWeight": "Weight",
+      "colScore": "Alpha Score",
+      "ofPortfolio": "{{pct}}% of portfolio",
+      "avgScore": "Avg score {{score}}",
+      "acrossSectors": "{{count}} sectors",
+      "noCompany": "—"
+    },
     "stats": {
       "holdings": "Holdings",
       "estTurnover": "Est. turnover",
