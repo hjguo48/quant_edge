@@ -6,6 +6,7 @@ import { AreaChart, Area, LineChart, Line, ComposedChart, XAxis, YAxis, Tooltip,
 import { useTranslation } from "react-i18next";
 import StatCard from "../components/StatCard";
 import SectorDonut, { type SectorSlice } from "../components/SectorDonut";
+import SectorHoldingsDialog, { type SectorSelection } from "../components/SectorHoldingsDialog";
 import { fetchApi } from "../hooks/useApi";
 import { getSectorColor } from "../constants/sectorColors";
 import {
@@ -134,6 +135,7 @@ const Portfolio = () => {
   const [debouncedTotalBudget, setDebouncedTotalBudget] = useState(100000);
   const [holdingsPage, setHoldingsPage] = useState(1);
   const [hoveredSector, setHoveredSector] = useState<string | null>(null);
+  const [selectedSector, setSelectedSector] = useState<SectorSelection | null>(null);
 
   // Reset Optimal Allocation page when switching tabs
   useEffect(() => {
@@ -249,6 +251,12 @@ const Portfolio = () => {
       }))
       .sort((a, b) => b.weight - a.weight);
   }, [current]);
+
+  // Sector keys folded into the "Other" donut slice — used by the holdings dialog.
+  const overflowSectors = useMemo(
+    () => sectorAggregation.slice(SECTOR_PANEL_TOP_N).map((s) => s.sector),
+    [sectorAggregation],
+  );
 
   const stats = useMemo(() => {
     if (!summary) return [];
@@ -732,6 +740,7 @@ const Portfolio = () => {
                     totalTickers={current?.holding_count ?? 0}
                     hovered={hoveredSector}
                     onHover={setHoveredSector}
+                    onSelect={(name) => setSelectedSector({ name, isOther: slices.find((sl) => sl.name === name)?.isOther ?? false })}
                   />
                 </div>
 
@@ -746,6 +755,7 @@ const Portfolio = () => {
                         key={s.name}
                         onMouseEnter={() => setHoveredSector(s.name)}
                         onMouseLeave={() => setHoveredSector(null)}
+                        onClick={() => setSelectedSector({ name: s.name, isOther: s.isOther })}
                         className="flex items-center justify-between gap-2 px-1.5 py-1 rounded-md cursor-pointer transition-all duration-200"
                         style={{
                           opacity: isDimmed ? 0.4 : 1,
@@ -795,6 +805,14 @@ const Portfolio = () => {
           })()}
         </div>
       </div>
+
+      <SectorHoldingsDialog
+        selection={selectedSector}
+        holdings={current?.holdings ?? []}
+        overflowSectors={overflowSectors}
+        onOpenChange={(open) => { if (!open) setSelectedSector(null); }}
+        onSelectTicker={(ticker) => { setSelectedSector(null); goToStock(ticker); }}
+      />
 
       {/* Holdings Table */}
       <div className="bg-card rounded-2xl border border-border overflow-hidden fade-in-up stagger-4 shadow-2xl">
