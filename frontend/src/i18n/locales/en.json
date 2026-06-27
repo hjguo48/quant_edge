@@ -343,6 +343,24 @@
       "acrossSectors": "{{count}} sectors",
       "noCompany": "—"
     },
+    "rebalanceAlert": {
+      "title": "Portfolio Rebalanced",
+      "subtitle": "Model tracking portfolio · Week {{week}} · {{date}}",
+      "summaryNew": "{{count}} new",
+      "summaryExited": "{{count}} exited",
+      "summaryAdjusted": "{{count}} adjusted",
+      "overview": "Overview",
+      "added": "Added",
+      "exited": "Exited",
+      "adjusted": "Adjusted",
+      "statHoldings": "Holdings",
+      "statGross": "Gross",
+      "statTurnover": "Turnover",
+      "statBeta": "Beta",
+      "was": "was {{pct}}%",
+      "empty": "No changes here",
+      "viewFull": "View detail"
+    },
     "stats": {
       "holdings": "Holdings",
       "estTurnover": "Est. turnover",

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import Sidebar from "../components/Sidebar";
 import TopBar from "../components/TopBar";
 import ErrorBoundary from "../components/ErrorBoundary";
+import RebalanceAlert from "../components/RebalanceAlert";
 
 const Dashboard = lazy(() => import("./Dashboard"));
 const Signals = lazy(() => import("./Signals"));
@@ -110,6 +111,7 @@ const Index = () => {
           </ErrorBoundary>
         </div>
       </div>
+      <RebalanceAlert />
     </div>
   );
 };

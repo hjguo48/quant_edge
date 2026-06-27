@@ -343,6 +343,24 @@
       "acrossSectors": "{{count}} 个板块",
       "noCompany": "—"
     },
+    "rebalanceAlert": {
+      "title": "组合已再平衡",
+      "subtitle": "模型跟踪组合 · 第 {{week}} 周 · {{date}}",
+      "summaryNew": "{{count}} 新增",
+      "summaryExited": "{{count}} 移出",
+      "summaryAdjusted": "{{count}} 调整",
+      "overview": "总览",
+      "added": "新增",
+      "exited": "移出",
+      "adjusted": "加减仓",
+      "statHoldings": "持仓数",
+      "statGross": "总仓位",
+      "statTurnover": "换手",
+      "statBeta": "Beta",
+      "was": "原 {{pct}}%",
+      "empty": "本页无变动",
+      "viewFull": "查看详情"
+    },
     "stats": {
       "holdings": "持仓数",
       "estTurnover": "预估换手",
